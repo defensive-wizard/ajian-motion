@@ -1,0 +1,23 @@
+{
+  "actions": [
+    {
+      "kind": "run",
+      "end": 3,
+      "speed": 3.4,
+      "ramp": 1
+    },
+    {
+      "kind": "brake",
+      "end": 4.6
+    },
+    {
+      "kind": "settle",
+      "end": 8
+    }
+  ],
+  "performance": {
+    "actor": {
+      "urgency": 0
+    }
+  }
+}

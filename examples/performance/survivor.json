@@ -1,0 +1,103 @@
+{
+  "fps": 60,
+  "seed": 342,
+  "actions": [
+    {
+      "kind": "run",
+      "end": 3,
+      "speed": 3.4,
+      "ramp": 1.04
+    },
+    {
+      "kind": "brake",
+      "end": 3.9
+    },
+    {
+      "kind": "idle",
+      "end": 5
+    },
+    {
+      "kind": "walk",
+      "end": 9,
+      "speed": 1,
+      "ramp": 1
+    },
+    {
+      "kind": "brake",
+      "end": 10
+    },
+    {
+      "kind": "settle",
+      "end": 15
+    }
+  ],
+  "performance": {
+    "actor": {
+      "fatigue": 0.65,
+      "urgency": 0.7,
+      "alertness": 0.8
+    },
+    "objects": {
+      "rail": {
+        "type": "box",
+        "xyz": [
+          0,
+          0,
+          10.572
+        ],
+        "size": [
+          1,
+          0.62,
+          0.22
+        ]
+      },
+      "wall": {
+        "type": "wall",
+        "xyz": [
+          0.22,
+          1.25,
+          15.562
+        ]
+      },
+      "behind": {
+        "type": "target",
+        "xyz": [
+          -3,
+          1.4,
+          12
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "kind": "vault",
+        "target": "rail",
+        "start": 3.96,
+        "end": 4.76,
+        "distance": 1.22
+      },
+      {
+        "kind": "brace",
+        "side": "right",
+        "target": "wall",
+        "start": 10,
+        "end": 15
+      },
+      {
+        "kind": "look",
+        "target": "behind",
+        "start": 10.9,
+        "end": 13.7
+      }
+    ],
+    "events": [
+      {
+        "at": "touchdown",
+        "injury": {
+          "side": "left",
+          "severity": 0.8
+        }
+      }
+    ]
+  }
+}

@@ -30,6 +30,7 @@ def main():
     source.add_argument('--example', choices=tuple(catalog))
     source.add_argument('--input', type=Path, help='Neutral skeleton clip or an explicitly timed card')
     source.add_argument('--scene', type=Path, help='Timed event recipe')
+    source.add_argument('--sequence', type=Path, help='Continuous action timeline')
     source.add_argument('--list', action='store_true')
     source.add_argument('--check', type=Path, help='Measure a finished JSON clip and name the times to watch')
     p.add_argument('--keys', type=int, choices=KEY_COUNTS, help='Key pose count for stationary motions (default 21)')
@@ -64,12 +65,27 @@ def main():
     if path.exists():
         p.error('Choose an unused output path')
     e = catalog.get(args.example)
-    solver = e['solver'] if e else 'poses'
+    solver = 'sequence' if args.sequence else e['solver'] if e else 'poses'
     if solver != 'gait' and (args.speed is not None or args.seconds is not None):
         p.error('Speed and duration apply to gait controllers')
     if solver != 'poses' and args.keys is not None:
         p.error('Key count applies only to planted-foot reconstructions')
-    if solver == 'gait':
+    if solver == 'sequence':
+        from movement.sequence import generate
+        sidecar=path.with_suffix(path.suffix+'.metrics.json')
+        if sidecar.exists():p.error('Choose an unused metrics path')
+        try:
+            spec=read(args.sequence)
+            if 'performance' in spec:
+                from movement.performance import generate
+            result,metrics=generate(spec,args.sequence.parent)
+        except (ValueError,TypeError,KeyError,OSError) as exc:
+            p.error(str(exc))
+        path.parent.mkdir(exist_ok=True,parents=True)
+        with sidecar.open('x',encoding='utf8') as f:
+            json.dump(metrics,f,allow_nan=False,separators=(',',':'))
+        if metrics['failures']:print('Diagnostic preview',metrics['failures'])
+    elif solver == 'gait':
         result = gait(args.example,args.speed,args.seconds)
         result['controller'] = 'coordinated-run' if args.example == 'run' else args.example
     elif solver == 'clip':

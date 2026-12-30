@@ -1,0 +1,35 @@
+{
+  "actions": [
+    {
+      "kind": "idle",
+      "end": 4
+    }
+  ],
+  "performance": {
+    "objects": {
+      "fixture": {
+        "type": "handle",
+        "xyz": [
+          0.27,
+          1.24,
+          0.34
+        ],
+        "hinge": [
+          0.08,
+          1.24,
+          0.34
+        ],
+        "degrees": 52
+      }
+    },
+    "tasks": [
+      {
+        "kind": "door",
+        "target": "fixture",
+        "side": "right",
+        "start": 1,
+        "end": 3
+      }
+    ]
+  }
+}

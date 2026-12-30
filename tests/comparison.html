@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous movement • 10 s</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#dfe8ef);font:14px system-ui}main{margin:auto;max-width:1080px;background:#101b28;color:#ebf2fa;padding:16px;border-radius:12px}header,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;padding:0 4px}b{font-size:16px}output{font:14px monospace;color:#a9bcd3}canvas{width:100%;display:block;margin:8px 0}button{padding:7px 12px;border:1px solid #425569;border-radius:7px;color:inherit;background:#203044;cursor:pointer}button:hover{background:#31485e}input{width:100%;accent-color:#78e3c7;margin:4px 0 12px}#action{color:#8fecd4;margin-left:auto;font-weight:600}small{color:#a9bcd3}button:focus-visible{outline:2px solid white}
+</style>
+<main><header><b>Gait and turn</b><output id="time"></output></header>
+<canvas width="1400" height="760"></canvas>
+<input type="range" aria-label="Time in seconds" min="0" max="10" step=".01666666667" value="0">
+<footer><button id="play">Pause</button><button id="rate">1×</button><button id="angle">Side view</button><span id="action"></span></footer></main>
+<script>
+const $=s=>document.querySelector(s),ctx=$('canvas').getContext('2d')
+const tracks=['@before@','@after@'].map(s=>new Int16Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer))
+const links=[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7],[2,8],[8,9],[9,10],[0,11],[11,12],[12,13],[0,14],[14,15],[15,16],[13,17],[17,18],[16,19],[19,20]]
+let t=0,playing=true,side=true,rate=1,prev=performance.now()
+function line(a,b,color,w){
+ ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()
+}
+function circle(p,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fill()}
+function draw(data,id){
+ const n=Math.round(t*(data.length/66-1)/10),a=data.subarray(n*66,n*66+66),col=id?'#70e3c5':'#ffb87d'
+ const z=side?2:0,center=side?a[2]:0
+ const points=Array.from({length:22},(_,j)=>[347+(a[3*j+z]-center)*.34*(side?1:-1),675-a[3*j+1]*.34,a[3*j+(side?0:2)]])
+ ctx.save();ctx.translate(id*710,0);ctx.fillStyle='#172536';ctx.fillRect(0,0,690,760)
+ ctx.beginPath();ctx.rect(0,0,690,760);ctx.clip()
+ ctx.font='bold 28px system-ui';ctx.fillStyle=col;ctx.fillText(id?'After':'Before',28,43)
+ ctx.font='24px system-ui';ctx.fillStyle='#b3c4d8';ctx.fillText(id?'Continuous steps':'200 ms crossfade',28,78)
+ for(let i=-1;i<6;i++)line([0,675-i*85],[690,675-i*85],'#213246',2)
+ for(let i=-5;i<=5;i++){let x=347+(i*250-center%250)*.34;line([x,100],[x,675],'#213246',2);line([x,675],[x,686],'#697f91',3)}
+ line([0,675],[690,675],'#6c8299',3)
+ for(let i of [17,18,19,20])if(points[i][1]>=673.6)circle([points[i][0],675],11,col)
+ const head=[points[4][0],points[4][1]-21]
+ circle(head,33,col);line(head,points[21],'#eff7ff',7)
+ const order=links.slice().sort(([a,b],[c,d])=>points[b][2]-points[d][2])
+ for(const [i,j] of order){
+  let color=points[j][2]<a[side?0:2]-15?(id?'#3a9289':'#b37954'):col
+  line(points[i],points[j],color,j<4?20:13);circle(points[j],8,'#f2f6fb')
+ }
+ circle(points[0],11,'#fff')
+ ctx.fillStyle='#adc1d7';ctx.font='24px monospace';ctx.fillText('Z  '+(a[2]/1000).toFixed(2)+' m',28,730)
+ ctx.restore()
+}
+function frame(now){
+ if(playing)t=(t+Math.min(.1,(now-prev)/1000)*rate)%10
+ prev=now;tracks.forEach(draw);$('input').value=t;$('#time').textContent=t.toFixed(2)+' / 10.00 s'
+ $('#action').textContent=['Idle','Walk','Run','Brake','Turn 180°','Settle'][[1,3,6,7.5,9].filter(v=>t>=v).length]
+ requestAnimationFrame(frame)
+}
+$('#play').onclick=()=>{$('#play').textContent=(playing=!playing)?'Pause':'Play'}
+$('#rate').onclick=()=>{$('#rate').textContent=(rate=rate===1?.5:1)+'×'}
+$('#angle').onclick=()=>{$('#angle').textContent=(side=!side)?'Side view':'Front view'}
+$('input').oninput=e=>{playing=false;$('#play').textContent='Play';t=+e.target.value}
+requestAnimationFrame(frame)
+</script>

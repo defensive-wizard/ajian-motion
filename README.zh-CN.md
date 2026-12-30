@@ -55,10 +55,14 @@ https://github.com/user-attachments/assets/8c3f7da9-b5dd-4124-b28f-92c16dbbc24f
 
 ```sh
 python motion.py --list
+python motion.py --sequence examples/continuity/locomotion.json --out local/take01/after.json
+python motion.py --sequence examples/performance/survivor.json --out local/survivor02/take.json
 python motion.py --example run --seconds 4 --speed 3.42 --out local/run.json
 python motion.py --example 06-wave --out local/wave.bvh
 python motion.py --check local/run.json
 ```
+
+[连续动作](docs/CONTINUITY.zh-CN.md) · [角色表演](docs/PERFORMANCE.zh-CN.md)
 
 点击「打开动作」选择 `local/run.json`，BVH 可导入兼容的动画编辑器。再次运行时请换一个输出文件名。`--check` 会对照地面和重力测量完成的动作，并给出该看的时间点，详见[检查动作](docs/CHECK.zh-CN.md)。
 

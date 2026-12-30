@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ajian Motion sequence (seconds, metres, degrees)",
+  "type": "object",
+  "properties": {
+    "fps": {
+      "enum": [
+        30,
+        60
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "support": {
+      "enum": [
+        "left",
+        "right"
+      ]
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "idle",
+              "walk",
+              "run",
+              "brake",
+              "turn",
+              "settle",
+              "clip",
+              "jump",
+              "land"
+            ]
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4.05
+          },
+          "ramp": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "heading": {
+            "type": "number"
+          },
+          "clip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "in": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "flex": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.25
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "end"
+        ]
+      },
+      "minItems": 1
+    },
+    "windows": {
+      "type": "object",
+      "properties": {
+        "legs": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.6
+        },
+        "pelvis": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.6
+        },
+        "spine": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.6
+        },
+        "arms": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.6
+        },
+        "head": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.6
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "side": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "side",
+          "start",
+          "end"
+        ]
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "side": {
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30
+              },
+              "kind": {
+                "const": "pin"
+              },
+              "prop": {
+                "type": "string",
+                "minLength": 1
+              },
+              "xyz": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "side",
+              "start",
+              "end",
+              "kind",
+              "xyz"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "side": {
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30
+              },
+              "kind": {
+                "const": "wave"
+              },
+              "cycles": {
+                "type": "number"
+              },
+              "size": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "side",
+              "start",
+              "end",
+              "kind"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "actions"
+  ]
+}

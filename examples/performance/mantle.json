@@ -1,0 +1,34 @@
+{
+  "actions": [
+    {
+      "kind": "idle",
+      "end": 4
+    }
+  ],
+  "performance": {
+    "objects": {
+      "rail": {
+        "type": "box", "platform": true,
+        "xyz": [
+          0,
+          0,
+          0.99
+        ],
+        "size": [
+          1,
+          0.62,
+          1.1
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "kind": "mantle",
+        "target": "rail",
+        "start": 1,
+        "end": 1.8,
+        "distance": 1
+      }
+    ]
+  }
+}

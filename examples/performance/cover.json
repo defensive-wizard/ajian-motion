@@ -1,0 +1,29 @@
+{
+  "actions": [
+    {
+      "kind": "idle",
+      "end": 4
+    }
+  ],
+  "performance": {
+    "objects": {
+      "fixture": {
+        "type": "wall",
+        "xyz": [
+          0.21,
+          1.12,
+          0.35
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "kind": "cover",
+        "target": "fixture",
+        "side": "right",
+        "start": 1,
+        "end": 3
+      }
+    ]
+  }
+}

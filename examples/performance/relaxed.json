@@ -1,0 +1,42 @@
+{
+  "fps": 60,
+  "seed": 342,
+  "actions": [
+    {
+      "kind": "walk",
+      "end": 3,
+      "speed": 1.2,
+      "ramp": 1
+    },
+    {
+      "kind": "brake",
+      "end": 4
+    },
+    {
+      "kind": "settle",
+      "end": 9
+    }
+  ],
+  "performance": {
+    "preset": "relaxed",
+    "objects": {
+      "wall": {
+        "type": "wall",
+        "xyz": [
+          0.22,
+          1.25,
+          3.94
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "kind": "brace",
+        "side": "right",
+        "target": "wall",
+        "start": 4.3,
+        "end": 9
+      }
+    ]
+  }
+}

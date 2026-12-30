@@ -1,0 +1,27 @@
+{
+  "relaxed": {
+    "confidence": 0.65,
+    "experience": 0.5
+  },
+  "alert": {
+    "alertness": 0.95,
+    "urgency": 0.6,
+    "confidence": 0.85
+  },
+  "exhausted": {
+    "fatigue": 0.92,
+    "confidence": 0.2
+  },
+  "injured-left": {
+    "injury": {
+      "side": "left",
+      "severity": 0.8
+    }
+  },
+  "loaded": {
+    "loadKg": 12,
+    "occupied": [
+      "left"
+    ]
+  }
+}

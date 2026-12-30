@@ -1,0 +1,11 @@
+{
+  "fps": 30, "support": "right",
+  "actions": [
+    {"kind":"idle","end":0.6},
+    {"kind":"walk","end":3.6,"speed":1.2},
+    {"kind":"brake","end":4.8},
+    {"kind":"settle","end":5.6}
+  ],
+  "contacts":[{"side":"right","start":0,"end":0.65}],
+  "layers":[{"kind":"wave","side":"right","start":0.8,"end":3.4,"cycles":2}]
+}

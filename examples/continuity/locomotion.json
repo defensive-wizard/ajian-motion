@@ -1,0 +1,11 @@
+{
+  "fps": 60, "seed": 342, "support": "left",
+  "actions": [
+    {"kind":"idle", "end":1},
+    {"kind":"walk", "end":3, "speed":1.4, "ramp":0.85},
+    {"kind":"run", "end":6, "speed":3.4, "ramp":1},
+    {"kind":"brake", "end":7.5},
+    {"kind":"turn", "end":9, "heading":180},
+    {"kind":"settle", "end":10}
+  ]
+}

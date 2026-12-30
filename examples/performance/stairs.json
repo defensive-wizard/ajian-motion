@@ -1,0 +1,29 @@
+{
+  "fps": 60,
+  "seed": 342,
+  "actions": [
+    {
+      "kind": "walk",
+      "end": 3,
+      "speed": 1.2,
+      "ramp": 1
+    },
+    {
+      "kind": "brake",
+      "end": 4
+    },
+    {
+      "kind": "settle",
+      "end": 9
+    }
+  ],
+  "performance": {
+    "objects": {
+      "floor": {
+        "type": "step",
+        "z": 1.3,
+        "rise": 0.1
+      }
+    }
+  }
+}

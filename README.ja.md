@@ -58,10 +58,14 @@ Python 3.10 または 3.11、NumPy、SciPy を使います。ポーズ補間に�
 
 ```sh
 python motion.py --list
+python motion.py --sequence examples/continuity/locomotion.json --out local/take01/after.json
+python motion.py --sequence examples/performance/survivor.json --out local/survivor02/take.json
 python motion.py --example run --seconds 4 --speed 3.42 --out local/run.json
 python motion.py --example 06-wave --out local/wave.bvh
 python motion.py --check local/run.json
 ```
+
+[連続モーション](docs/CONTINUITY.ja.md) · [演技の調整](docs/PERFORMANCE.ja.md)
 
 「モーションを開く」から `local/run.json` を選びます。BVH は対応するアニメーション編集ソフトに読み込めます。再実行時は別の出力名を指定してください。`--check` は完成したクリップを床と重力に照らして測定し、確認すべき時刻を表示します。詳しくは[動きを確認する](docs/CHECK.ja.md)をご覧ください。
 
